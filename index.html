@@ -41,6 +41,18 @@ code{overflow-wrap:anywhere}
 
 
 header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+header.top::after{content:"";display:block;height:6px;background:linear-gradient(180deg,#C83803 0 33%,#fff 33% 66%,#C83803 66%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(150px,32vw);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20160%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20fill%3D%27white%27%20d%3D%27M0%20160V120h30V160zM30%20160V105h22V160zM52%20160V122h18V160zM70%20160V98h26V160zM96%20160V112h22V160zM118%20160V90h22V160zM140%20160V108h20V160zM160%20160V76h16V160zM176%20160V100h20V160zM196%20160V68h18V160zM214%20160V94h18V160zM232%20160V102h18V160zM250%20160V56h18V160zM268%20160V88h24V160zM292%20160V72h20V160zM312%20160V96h18V160zM330%20160V42h20V160zM350%20160V80h22V160zM372%20160V64h22V160zM394%20160V90h22V160zM416%20160V50h10V30h10V10h16V30h10V50h8V160zM438%2010v-22h3v22zM448%2010v-22h3v22zM470%20160V74h22V160zM492%20160V50h20V160zM512%20160V82h24V160zM536%20160V36h24V160zM560%20160V68h24V160zM584%20160L592%2022h30L630%20160zM600%2022v-24h3v24zM612%2022v-24h3v24zM632%20160V60h22V160zM654%20160V78h22V160zM676%20160V44h24V160zM700%20160V70h22V160zM722%20160V56h22V160zM744%20160V84h22V160zM766%20160V64h24V160zM790%20160V90h22V160zM812%20160V72h22V160zM834%20160V100h24V160zM858%20160V86h22V160zM880%20160V108h24V160zM904%20160V94h22V160zM926%20160V114h24V160zM960%20160V104h230v56zM954%20104h242v-8h-242zM968%20104v-30h10v30zM990%20104v-30h10v30zM1012%20104v-30h10v30zM1034%20104v-30h10v30zM1056%20104v-30h10v30zM1078%20104v-30h10v30zM1100%20104v-30h10v30zM1122%20104v-30h10v30zM1144%20104v-30h10v30zM1166%20104v-30h10v30zM954%2074h242v-10h-242z%27/%3E%3C/svg%3E") bottom center/auto 100% repeat-x;opacity:.075;pointer-events:none}
+.hero .side img,.gc .side img{background:#fff;border-radius:50%;padding:12%;box-shadow:0 0 0 4px rgba(200,56,3,.9),0 8px 24px rgba(0,0,0,.35);filter:none}
+.paw{display:inline-block;width:1em;height:1em;background:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Cg%20fill=%27%23C83803%27%3E%3Cellipse%20cx=%2732%27%20cy=%2742%27%20rx=%2714%27%20ry=%2712%27/%3E%3Cellipse%20cx=%2714%27%20cy=%2726%27%20rx=%276%27%20ry=%278%27/%3E%3Cellipse%20cx=%2726%27%20cy=%2716%27%20rx=%276%27%20ry=%278%27/%3E%3Cellipse%20cx=%2738%27%20cy=%2716%27%20rx=%276%27%20ry=%278%27/%3E%3Cellipse%20cx=%2750%27%20cy=%2726%27%20rx=%276%27%20ry=%278%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;vertical-align:-.12em}
+.bd{background:var(--red);color:#fff;position:relative;overflow:hidden;margin-top:30px}
+.bd::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20160%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20fill%3D%27white%27%20d%3D%27M0%20160V120h30V160zM30%20160V105h22V160zM52%20160V122h18V160zM70%20160V98h26V160zM96%20160V112h22V160zM118%20160V90h22V160zM140%20160V108h20V160zM160%20160V76h16V160zM176%20160V100h20V160zM196%20160V68h18V160zM214%20160V94h18V160zM232%20160V102h18V160zM250%20160V56h18V160zM268%20160V88h24V160zM292%20160V72h20V160zM312%20160V96h18V160zM330%20160V42h20V160zM350%20160V80h22V160zM372%20160V64h22V160zM394%20160V90h22V160zM416%20160V50h10V30h10V10h16V30h10V50h8V160zM438%2010v-22h3v22zM448%2010v-22h3v22zM470%20160V74h22V160zM492%20160V50h20V160zM512%20160V82h24V160zM536%20160V36h24V160zM560%20160V68h24V160zM584%20160L592%2022h30L630%20160zM600%2022v-24h3v24zM612%2022v-24h3v24zM632%20160V60h22V160zM654%20160V78h22V160zM676%20160V44h24V160zM700%20160V70h22V160zM722%20160V56h22V160zM744%20160V84h22V160zM766%20160V64h24V160zM790%20160V90h22V160zM812%20160V72h22V160zM834%20160V100h24V160zM858%20160V86h22V160zM880%20160V108h24V160zM904%20160V94h22V160zM926%20160V114h24V160zM960%20160V104h230v56zM954%20104h242v-8h-242zM968%20104v-30h10v30zM990%20104v-30h10v30zM1012%20104v-30h10v30zM1034%20104v-30h10v30zM1056%20104v-30h10v30zM1078%20104v-30h10v30zM1100%20104v-30h10v30zM1122%20104v-30h10v30zM1144%20104v-30h10v30zM1166%20104v-30h10v30zM954%2074h242v-10h-242z%27/%3E%3C/svg%3E") bottom center/auto 90px repeat-x;opacity:.14}
+.bd .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:30px}
+.bd h2{font-size:clamp(40px,9vw,72px);margin:0;letter-spacing:.02em;line-height:.95}
+.bd p{margin:6px 0 0;font-weight:600;color:#ffe3d6}
+.bd .paws{display:flex;gap:10px;font-size:34px;opacity:.95}.bd .paws .paw{filter:brightness(0) invert(1)}
+.month{display:flex;align-items:center;gap:8px}.month::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Cg%20fill=%27%23C83803%27%3E%3Cellipse%20cx=%2732%27%20cy=%2742%27%20rx=%2714%27%20ry=%2712%27/%3E%3Cellipse%20cx=%2714%27%20cy=%2726%27%20rx=%276%27%20ry=%278%27/%3E%3Cellipse%20cx=%2726%27%20cy=%2716%27%20rx=%276%27%20ry=%278%27/%3E%3Cellipse%20cx=%2738%27%20cy=%2716%27%20rx=%276%27%20ry=%278%27/%3E%3Cellipse%20cx=%2750%27%20cy=%2726%27%20rx=%276%27%20ry=%278%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+footer{margin-top:0}
 header.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;letter-spacing:.02em}
 .brand svg{flex:none}
@@ -93,11 +105,11 @@ nav.tabs a svg{width:20px;height:20px}
 .upnext .o{font-weight:600;font-size:15px;line-height:1.2}
 
 
-.rankstrip{background:var(--red);color:#fff}
+.rankstrip{background:var(--red);color:#fff;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px)}
 .rankstrip .wrap{display:flex;gap:10px 40px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;align-items:center}
 .rankstrip .r{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}.rankstrip .s{font-weight:700;font-size:14px}.rankstrip .p{white-space:nowrap;font-size:14px}
 .rankstrip b{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1}
-.rankstrip .azl{background:none}
+.rankstrip .azl{background:#fff;border-radius:50%;padding:5px}
 .rankstrip .azl{width:44px;height:44px;object-fit:contain;flex:none}
 .tt{display:flex;gap:12px;align-items:center}.azm{width:48px;height:48px;object-fit:contain;flex:none}
 .cl{background:#fff;border-radius:10px;padding:6px;display:inline-flex;flex:none}.cl img{width:40px;height:40px;object-fit:contain}
@@ -316,7 +328,7 @@ tr.cut td{border-bottom:2px dashed var(--red)}
 <header class="top">
  <div class="wrap">
   <a class="brand" href="#home" aria-label="Midway home">
-   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B162A"/><rect x="2.5" y="2.5" width="35" height="35" rx="7.5" fill="none" stroke="#C83803" stroke-width="2.5"/><text x="20" y="29" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="25" fill="#C83803">M</text></svg>
+   <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#C83803"/><g fill="#fff"><ellipse cx="32" cy="41" rx="13" ry="11"/><ellipse cx="15" cy="27" rx="5.5" ry="7.5"/><ellipse cx="26" cy="17" rx="5.5" ry="7.5"/><ellipse cx="38" cy="17" rx="5.5" ry="7.5"/><ellipse cx="49" cy="27" rx="5.5" ry="7.5"/></g></svg>
    <span>MIDWAY</span>
   </a>
   <nav class="tabs" aria-label="Sections">
@@ -402,8 +414,9 @@ tr.cut td{border-bottom:2px dashed var(--red)}
  </div>
 </main>
 
+<section class="bd" aria-label="Bear Down"><div class="wrap"><div><h2>BEAR DOWN</h2><p>Monsters of the Midway since 1920 · Soldier Field, Chicago</p></div><div class="paws" aria-hidden="true"><span class="paw"></span><span class="paw"></span><span class="paw"></span></div></div></section>
 <footer><div class="wrap">
- <p><b>Midway</b> is an unofficial fan app made by a fan. It isn't affiliated with or endorsed by the Chicago Bears or the NFL, and it uses no team logos of its own. Scores, schedules, standings and season leaders come from ESPN's public data; news from ChicagoBears.com, the Chicago Sun-Times, Windy City Gridiron and ESPN, with a link to Bleacher Report's Bears page; video from the Bears' YouTube channel. Times are shown in your device's time zone.</p>
+ <p><b>Midway</b> is an unofficial fan app made by a fan. It isn't affiliated with or endorsed by the Chicago Bears or the NFL. Team logos are shown as ESPN's public data serves them, as on any scoreboard; the paw mark, skyline and other artwork are the app's own. Scores, schedules, standings and season leaders come from ESPN's public data; news from ChicagoBears.com, the Chicago Sun-Times, Windy City Gridiron and ESPN, with a link to Bleacher Report's Bears page; video from the Bears' YouTube channel. Times are shown in your device's time zone.</p>
  <p id="updated"></p>
  <details><summary>Data sources and status</summary><div class="srcs" id="srcs"></div></details>
 </div></footer>
@@ -456,8 +469,9 @@ const rk=r=>r?`No. ${r} `:'';
 // colour badge as fallback (used where remote images can't load).
 const badge=(abbr,col,ring)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#${/^[0-9a-f]{6}$/i.test(col||'')?col:'5b6578'}"/>${ring?`<circle cx="50" cy="50" r="41" fill="none" stroke="#${ring}" stroke-width="6"/>`:''}<text x="50" y="${abbr.length>3?60:62}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${abbr.length>3?24:30}" fill="#fff">${String(abbr).replace(/[^A-Z0-9]/gi,'').slice(0,4)}</text></svg>`);
 const BEARS=badge('CHI','0B162A','C83803');
+const BLOGO='https://a.espncdn.com/i/teamlogos/nfl/500/chi.png';
 const REG={};
-const AZL=`<img class="azm" src="${BEARS}" alt="Bears">`;
+const AZL=`<img class="azm" src="${BLOGO}" alt="Bears" onerror="this.onerror=null;this.src='${BEARS}'">`;
 
 
 const SRC={};
@@ -477,14 +491,14 @@ async function load(name,key,url,norm,{ttl=0}={}){
   const d=norm(j);ls.set('c:'+key,{t:Date.now(),d});mark(name,'ok');return d;
  }catch(e){
   if(c){mark(name,'stale',c.t);return c.d}
-  const sn=(window.SNAP||{})[key];if(sn!==undefined){mark(name,'snap');return JSON.parse(JSON.stringify(sn),(k,v)=>{if(k==='logo'&&v==='@bears')return BEARS;if(v&&typeof v==='object'&&typeof v.logo==='string'&&/^https:/.test(v.logo)&&(v.abbr||v.ab))REG[v.logo]={a:v.abbr||v.ab,c:v.color||''};return v})}
+  const sn=(window.SNAP||{})[key];if(sn!==undefined){mark(name,'snap');return JSON.parse(JSON.stringify(sn),(k,v)=>{if(k==='logo'&&v==='@bears'){REG[BLOGO]={a:'CHI',c:'0B162A',b:1};return BLOGO}if(v&&typeof v==='object'&&typeof v.logo==='string'&&/^https:/.test(v.logo)&&(v.abbr||v.ab))REG[v.logo]={a:v.abbr||v.ab,c:v.color||''};return v})}
   mark(name,'fail');throw e;
  }
 }
 
 
 const scoreOf=x=>x==null?null:typeof x==='object'?(x.displayValue??x.value):x;
-function teamLogo(id,abbr,color,url){if(String(id)==='3')return BEARS;if(url)REG[url]={a:abbr,c:color};return url||(abbr?badge(abbr,color):'')}
+function teamLogo(id,abbr,color,url){if(String(id)==='3'){REG[BLOGO]={a:'CHI',c:'0B162A',b:1};return BLOGO}if(url)REG[url]={a:abbr,c:color};return url||(abbr?badge(abbr,color):'')}
 function team(x){if(!x)return {name:'TBA'};const t=x.team||{};const r=+(x.curatedRank?.current??x.rank)||null;const id=String(x.id??t.id);return {id,name:t.displayName||t.name||'TBA',short:t.shortDisplayName||t.name||t.location||t.displayName,loc:t.location||t.shortDisplayName,abbr:t.abbreviation||'',color:t.color||'',logo:teamLogo(id,t.abbreviation||'',t.color,t.logos?.[0]?.href||t.logo||''),rank:r&&r<99?r:null,score:scoreOf(x.score),winner:x.winner,rec:(x.record||x.records||[])[0]?.displayValue||(x.record||x.records||[])[0]?.summary||''}}
 function normEvent(e,sp){
  const c=e.competitions?.[0]||{};const cs=c.competitors||[];
@@ -605,7 +619,7 @@ function tick(){
 
 
 const imgSrc=u=>/^data:image\/svg\+xml,/.test(String(u||''))?esc(u):safeUrl(u);
-const logo=(u,alt,cls='')=>{if(!u)return `<span style="width:36px;height:36px;display:inline-block"></span>`;const r=REG[u];const fb=r?badge(r.a,r.c):'';
+const logo=(u,alt,cls='')=>{if(!u)return `<span style="width:36px;height:36px;display:inline-block"></span>`;const r=REG[u];const fb=r?(r.b?BEARS:badge(r.a,r.c)):'';
  return `<img src="${imgSrc(u)}" alt="${esc(alt)}" loading="lazy" ${cls?`class="${cls}"`:''} onerror="${fb?`this.onerror=null;this.src='${esc(fb)}'`:"this.style.visibility='hidden'"}">`};
 function renderHero(){
  const el=$('#hero');const e=heroGame();
@@ -642,7 +656,7 @@ function renderRankStrip(){
  if(me&&me.seed<99)k.push(['NFC seed','No. '+me.seed]);
  if(sk.n)k.push(['Streak',(sk.r==='W'?'Won ':'Lost ')+sk.n]);
  if(me?.diff)k.push(['Point diff',me.diff]);
- $('#rankstrip').innerHTML=k.length?`<div class="bstrip"><img class="azl" src="${BEARS}" alt="Bears">${k.map(([a,b])=>`<div class="k"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`:'<span class="small">Season numbers will appear once the schedule loads.</span>';
+ $('#rankstrip').innerHTML=k.length?`<div class="bstrip"><img class="azl" src="${BLOGO}" alt="Bears" onerror="this.onerror=null;this.src='${BEARS}'">${k.map(([a,b])=>`<div class="k"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`:'<span class="small">Season numbers will appear once the schedule loads.</span>';
 }
 function gameRow(e,{acts=true,click=false}={}){
  const d=parseD(e.date);const r=resultTxt(e);const live=isLive(e);const nx=nextOf(e.sp)?.id===e.id;
@@ -663,7 +677,7 @@ const srcTag=k=>k==='off'?'<span class="tag off">Official</span>':k==='espn'?'<s
 function newsHTML(list,n,big){
  if(!list)return '<div class="skel"></div>';
  if(!list.length)return '<div class="empty">No stories right now. The news feed may be offline; try Refresh.</div>';
- return list.slice(0,n).map(a=>`<a class="ncard" href="${safeUrl(a.u)}" target="_blank" rel="noopener">${a.img?`<img src="${safeUrl(a.img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>CHI</div>'">`:`<div class="ph"><img src="${BEARS}" alt="" style="width:46%;height:auto;aspect-ratio:1"></div>`}<div><div class="src">${srcTag(a.src)}<span>${esc(ago(a.dt))}</span></div><h3>${esc(a.t)}</h3>${big&&a.d?`<p>${esc(a.d)}</p>`:''}</div></a>`).join('');
+ return list.slice(0,n).map(a=>`<a class="ncard" href="${safeUrl(a.u)}" target="_blank" rel="noopener">${a.img?`<img src="${safeUrl(a.img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>CHI</div>'">`:`<div class="ph" style="background:var(--navy)"><span class="paw" style="font-size:34px"></span></div>`}<div><div class="src">${srcTag(a.src)}<span>${esc(ago(a.dt))}</span></div><h3>${esc(a.t)}</h3>${big&&a.d?`<p>${esc(a.d)}</p>`:''}</div></a>`).join('');
 }
 function vidHTML(list,n){
  if(!list)return '<div class="skel" style="aspect-ratio:16/9"></div>';
