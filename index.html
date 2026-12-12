@@ -846,7 +846,7 @@ function pvBody(sp,e){
   ${nxt.length?`<div><h3>What's next for ${esc(nm(az))}</h3>${nxt.map(x=>`<div class="small" style="padding:4px 0">${esc(fDay(parseD(x.date)))}: ${esc(x.ha)} ${esc(rk(x.op.rank))}${esc(x.op.loc||x.op.name)}${x.tbd?'':', '+esc(fTime(parseD(x.date)))}${x.tv?', '+esc(x.tv):''}</div>`).join('')}</div>`:''}
   <p class="small mute" style="margin:0">${pv.snap?'Snapshot written '+esc(pv.snap)+' from ESPN, ChicagoBears.com and SI. The live version rebuilds this from ESPN data.':'Built automatically from ESPN data, updated '+esc(ago(pv.t))+'. It refreshes itself before every game.'}</p>`;
 }
-const cname=g=>/^Big /.test(g)?g.replace(/ Conference$/,''):g;
+const cname=g=>{g=String(g).replace(/^\s*\d{4}\S*\s+/,'');return /^Big /.test(g)?g.replace(/ Conference$/,''):g};
 const TOPL={points:'Top scorer',rebounds:'Top rebounder',assists:'Most assists',passingyards:'Top passer',rushingyards:'Top rusher',receivingyards:'Top receiver'};
 const topLab=n=>TOPL[String(n||'').replace(/\s+/g,'').toLowerCase()]||'Leader';
 const shortCat=(c,l)=>({pointsPerGame:'pts',reboundsPerGame:'reb',assistsPerGame:'ast',passingYards:'pass yds',rushingYards:'rush yds',receivingYards:'rec yds'})[c]||String(l||c).toLowerCase();
