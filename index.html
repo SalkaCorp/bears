@@ -713,7 +713,7 @@ async function renderStats(sp,body){
  const by=new Map();for(const x of L){const k=x.lab||x.cat;if(!by.has(k))by.set(k,[]);by.get(k).push(x)}
  body.innerHTML=`<div class="head"><div class="tt">${AZL}<div><h2>Season leaders</h2><div class="mute">${esc(S.sched[sp.k]?.rec?'Record '+S.sched[sp.k].rec:'')}</div></div></div><a href="https://www.espn.com/nfl/team/stats/_/name/chi" target="_blank" rel="noopener">Full team stats</a></div>
  ${FM?`<div class="lcard" style="margin-bottom:14px"><h3>Caleb Williams, advanced profile</h3><div class="small mute" style="margin-bottom:6px">${esc(FM.note)}</div><div class="bstrip" style="gap:10px 28px">${FM.k.map(([a,b])=>`<div class="k"><span class="small mute">${esc(a)}</span><b class="cond" style="font-size:28px;color:var(--red)">${esc(b)}</b></div>`).join('')}</div></div>`:''}
- <div class="lgrid">${[...by.entries()].map(([k,a])=>`<div class="lcard"><h3>${esc(k)}</h3>${a.map(x=>`<div class="lrow"><div><b>${esc(x.p)}</b>${x.pos?` <span class="mute small">${esc(x.pos)}</span>`:''}<div class="small mute">${esc(x.v)}</div></div><div class="v">${esc(x.big||String(x.v).split(/[ ,]/)[0])}</div></div>`).join('')}</div>`).join('')}</div>`;
+ <div class="lgrid">${[...by.entries()].map(([k,a])=>`<div class="lcard"><h3>${esc(k)}</h3>${a.map(x=>`<div class="lrow"><div><b>${esc(x.p)}</b>${x.pos?` <span class="mute small">${esc(x.pos)}</span>`:''}<div class="small mute">${esc(x.v)}</div></div><div class="v">${esc(x.big||(String(x.v).match(/([\d,.]+)\s*YDS/i)||[])[1]||String(x.v).split(/[ ,]/)[0])}</div></div>`).join('')}</div>`).join('')}</div>`;
 }
 function renderRoster(sp,body){
  const d=S.roster[sp.k];
@@ -757,7 +757,7 @@ function normPreview(j,sp){
  const pk=(j.pickcenter||[]).find(p=>p.details)||null;
  const l5={};for(const t of j.lastFiveGames||[])l5[String(t.team?.id)]=(t.events||[]).map(e=>({id:String(e.id),date:e.gameDate,av:e.atVs,sc:e.score,res:e.gameResult,op:e.opponent?.displayName||'',ol:e.opponentLogo||''}));
  const ld={};for(const t of j.leaders||[])ld[String(t.team?.id)]=(t.leaders||[]).map(c=>{const a=c.leaders?.[0];return a&&a.athlete?{cat:c.name||'',lab:c.displayName||c.name||'',p:a.athlete.displayName,pos:a.athlete.position?.abbreviation||'',img:a.athlete.headshot?.href||'',v:a.displayValue}:null}).filter(Boolean);
- const st={};for(const g of j.standings?.groups||[]){const en=g.standings?.entries||[];en.forEach((e,i)=>{st[String(e.id)]={g:String(g.header||'').replace(/^\d{4}-\d\d\s*/,'').replace(/\s*Standings$/,''),pos:i+1,n:en.length,conf:(e.stats||[]).find(s=>s.type==='vsconf')?.summary||''}})}
+ const st={};for(const g of j.standings?.groups||[]){const en=g.standings?.entries||[];en.forEach((e,i)=>{st[String(e.id)]={g:String(g.header||'').replace(/^\d{4}(-\d\d)?\s*/,'').replace(/\s*Standings$/,''),pos:i+1,n:en.length,conf:(e.stats||[]).find(s=>s.type==='vsconf')?.summary||''}})}
  const a=j.article;const isPv=a&&/preview/i.test(a.type||'');
  return {id:String(j.header?.id||''),conf:!!comp.conferenceCompetition,tm,proj,line:pk?{d:pk.details,ou:pk.overUnder}:null,l5,ld,st,art:isPv?{h:a.headline,d:strip(a.description),u:a.links?.web?.href||''}:null,t:Date.now()};
 }
@@ -804,7 +804,7 @@ function pvBody(sp,e){
  const {pv,rc}=c;const pi=S.pi[sp.k]?.t||{};
  const az=pv.tm.find(t=>t.id===sp.id)||pv.tm[0];const op=pv.tm.find(t=>t!==az)||{name:'Opponent'};
  const teams=[az,op];
- const stand=t=>{const r=[];const x=t.recs||{};if(x.total)r.push(x.total+' overall');const ha=x.home?['home',x.home]:x.road?['road',x.road]:x.away?['road',x.away]:null;if(ha)r.push(ha[1]+' '+ha[0]);const s=pv.st[t.id];const cr=x.vsconf||s?.conf;if(cr&&cr!=='0-0')r.push(cr+' in '+(s?.g?cname(s.g):'conference')+(s?` (${ord(s.pos)} of ${s.n})`:''));else if(s?.g)r.push('no '+cname(s.g)+' games yet');return r};
+ const stand=t=>{const r=[];const x=t.recs||{};if(x.total)r.push(x.total+' overall');const ha=x.home?['home',x.home]:x.road?['road',x.road]:x.away?['road',x.away]:null;if(ha)r.push(ha[1]+' '+ha[0]);const s=pv.st[t.id];const cr=x.vsconf||s?.conf;if(sp.k==='nfl'){if(s?.g)r.push(`${ord(s.pos)} of ${s.n} in the ${cname(s.g)}`);if(cr&&cr!=='0-0'&&s?.conf!==cr)r.push(cr+' in conference')}else if(cr&&cr!=='0-0')r.push(cr+' in '+(s?.g?cname(s.g):'conference')+(s?` (${ord(s.pos)} of ${s.n})`:''));else if(s?.g)r.push('no '+cname(s.g)+' games yet');return r};
  const card=t=>{const p=pi[t.id]||{};const b=[...stand(t)];if(t.rank)b.unshift('AP No. '+t.rank);if(p.bpirank)b.push(`BPI No. ${p.bpirank} of ${S.pi[sp.k].n}`);if(p.fpirank)b.push(`FPI No. ${p.fpirank}`);
   const res=(pv.l5[t.id]||[]).map(g=>g.res);const sk=streakOf(res);
   return `<div class="pvt">${logo(t.logo,t.name)}<div><div class="n">${esc(nm(t))}</div><div class="mute small">${esc(b.join(' · '))}</div>${res.length?`<div class="form" aria-label="Last ${res.length} games">${res.map(r=>`<i class="${r==='W'?'w':'l'}">${esc(r)}</i>`).join('')}<span class="small mute">${sk.n===res.length&&sk.n>=2?esc((sk.r==='W'?'Won':'Lost')+' all of the last '+sk.n):sk.n>=2?esc((sk.r==='W'?'Won ':'Lost ')+sk.n+' straight'):'last '+res.length+' games'}</span></div>`:''}</div></div>`};
