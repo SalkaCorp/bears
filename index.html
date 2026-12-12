@@ -403,7 +403,7 @@ tr.cut td{border-bottom:2px dashed var(--red)}
 </main>
 
 <footer><div class="wrap">
- <p><b>Midway</b> is an unofficial fan app made by a fan. It isn't affiliated with or endorsed by the Chicago Bears or the NFL, and it uses no team logos of its own. Scores, schedules, standings and season leaders come from ESPN's public data; news from ChicagoBears.com, the Chicago Sun-Times, Windy City Gridiron and ESPN; video from the Bears' YouTube channel. Times are shown in your device's time zone.</p>
+ <p><b>Midway</b> is an unofficial fan app made by a fan. It isn't affiliated with or endorsed by the Chicago Bears or the NFL, and it uses no team logos of its own. Scores, schedules, standings and season leaders come from ESPN's public data; news from ChicagoBears.com, the Chicago Sun-Times, Windy City Gridiron and ESPN, with a link to Bleacher Report's Bears page; video from the Bears' YouTube channel. Times are shown in your device's time zone.</p>
  <p id="updated"></p>
  <details><summary>Data sources and status</summary><div class="srcs" id="srcs"></div></details>
 </div></footer>
@@ -915,7 +915,7 @@ function renderNews(){
  const body=$('#n-body');
  if(S.nsub==='headlines'){
   const all=allNews();const nw=cur==='all'?all:all.filter(x=>x.src===cur);
-  body.innerHTML=`<div class="news big">${Object.keys(S.news).length?(nw.length?newsHTML(nw,50,true):'<div class="empty">No stories from this source right now.</div>'):newsHTML(null)}</div>`;return;
+  body.innerHTML=`<div class="acc" style="margin-bottom:14px"><a class="btn" href="https://bleacherreport.com/chicago-bears" target="_blank" rel="noopener">Bleacher Report Bears coverage</a></div><div class="news big">${Object.keys(S.news).length?(nw.length?newsHTML(nw,50,true):'<div class="empty">No stories from this source right now.</div>'):newsHTML(null)}</div>`;return;
  }
  let v=allVids();
  if(S.nsub==='talk')v=v.filter(x=>/press conference|presser|postgame|pregame|media|interview|availability|reacts?|talks?|says|speaks|q&a|mic'?d|podcast|show|johnson|williams/i.test(x.t));
